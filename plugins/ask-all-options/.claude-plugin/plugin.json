@@ -1,0 +1,10 @@
+{
+  "name": "ask-all-options",
+  "description": "AskUserQuestion の回答表示に、選ばれなかった選択肢も含めて全選択肢を表示する mod",
+  "author": {
+    "name": "defaultcf"
+  },
+  "homepage": "https://github.com/defaultcf/skills",
+  "repository": "https://github.com/defaultcf/skills",
+  "license": "MIT"
+}

@@ -1,0 +1,20 @@
+amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
+// Using a coding agent? See https://hk.jdx.dev/agents
+
+steps {
+    // 汎用チェック
+    ["check-merge-conflict"] = Builtins.check_merge_conflict
+    ["check-case-conflict"] = Builtins.check_case_conflict
+    ["check-added-large-files"] = Builtins.check_added_large_files
+    ["detect-private-key"] = Builtins.detect_private_key
+    ["betterleaks"] = Builtins.betterleaks
+    ["newlines"] = Builtins.newlines
+    ["trailing-whitespace"] = Builtins.trailing_whitespace
+
+    // marketplace.json / plugin.json などの JSON が壊れていないか（構文チェックのみ。整形はしない）
+    ["json-syntax"] {
+        glob = "**/*.json"
+        check = "jq empty {{ files }}"
+    }
+}

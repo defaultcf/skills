@@ -1,0 +1,20 @@
+{
+  "name": "defaultcf",
+  "interface": {
+    "displayName": "defaultcf"
+  },
+  "plugins": [
+    {
+      "name": "format-as-newspaper",
+      "source": {
+        "source": "local",
+        "path": "./plugins/format-as-newspaper"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

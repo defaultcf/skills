@@ -1,0 +1,40 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "defaultcf",
+  "description": "defaultcf の Claude Code プラグイン（mod と skill）",
+  "owner": {
+    "name": "defaultcf"
+  },
+  "plugins": [
+    {
+      "name": "format-as-newspaper",
+      "source": "./plugins/format-as-newspaper",
+      "description": "記事リスト・要約・調査結果など任意の素材を新聞の紙面風に整形して出力する skill",
+      "category": "productivity"
+    },
+    {
+      "name": "md-image",
+      "source": "./plugins/md-image",
+      "description": "AI の返答に含まれる Markdown の画像記法を、kitty graphics protocol 対応端末で画像として表示する mod",
+      "category": "productivity"
+    },
+    {
+      "name": "unsandboxed-badge",
+      "source": "./plugins/unsandboxed-badge",
+      "description": "sandbox 外（dangerouslyDisableSandbox: true）で実行した Bash ツールの行に警告ラベルを表示する mod",
+      "category": "productivity"
+    },
+    {
+      "name": "ask-all-options",
+      "source": "./plugins/ask-all-options",
+      "description": "AskUserQuestion の回答表示に、選ばれなかった選択肢も含めて全選択肢を表示する mod",
+      "category": "productivity"
+    },
+    {
+      "name": "prompt-toc",
+      "source": "./plugins/prompt-toc",
+      "description": "自分の入力を目次としてペインに並べ、クリックでトランスクリプトのその位置へジャンプする mod",
+      "category": "productivity"
+    }
+  ]
+}

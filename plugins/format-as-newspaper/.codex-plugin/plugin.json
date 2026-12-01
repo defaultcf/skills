@@ -1,0 +1,12 @@
+{
+  "name": "format-as-newspaper",
+  "version": "0.1.0",
+  "description": "記事リスト・要約・調査結果など任意の素材を新聞の紙面風に整形して出力する skill",
+  "author": {
+    "name": "defaultcf"
+  },
+  "homepage": "https://github.com/defaultcf/skills",
+  "repository": "https://github.com/defaultcf/skills",
+  "license": "MIT",
+  "skills": "./skills/"
+}

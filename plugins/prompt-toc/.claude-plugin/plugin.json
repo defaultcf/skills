@@ -1,0 +1,11 @@
+{
+  "name": "prompt-toc",
+  "description": "自分の入力を目次としてペインに並べ、クリックでトランスクリプトのその位置へジャンプする mod",
+  "author": {
+    "name": "defaultcf"
+  },
+  "homepage": "https://github.com/defaultcf/skills",
+  "types": "./types/index.d.ts",
+  "repository": "https://github.com/defaultcf/skills",
+  "license": "MIT"
+}
