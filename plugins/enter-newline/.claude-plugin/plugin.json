@@ -1,0 +1,13 @@
+{
+  "name": "enter-newline",
+  "description": "入力欄で Enter を押すと送信ではなく改行する mod。末尾の空行で Enter（Enter 2 回）を押すと送信する",
+  "engines": {
+    "claude-code": ">=2.1.337"
+  },
+  "author": {
+    "name": "defaultcf"
+  },
+  "homepage": "https://github.com/defaultcf/skills",
+  "repository": "https://github.com/defaultcf/skills",
+  "license": "MIT"
+}

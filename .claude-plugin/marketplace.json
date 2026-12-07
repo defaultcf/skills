@@ -35,6 +35,12 @@
       "source": "./plugins/prompt-toc",
       "description": "自分の入力を目次としてペインに並べ、クリックでトランスクリプトのその位置へジャンプする mod",
       "category": "productivity"
+    },
+    {
+      "name": "enter-newline",
+      "source": "./plugins/enter-newline",
+      "description": "入力欄で Enter を押すと送信ではなく改行する mod。末尾の空行で Enter（Enter 2 回）を押すと送信する",
+      "category": "productivity"
     }
   ]
 }
