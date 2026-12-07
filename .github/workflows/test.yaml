@@ -10,7 +10,7 @@ permissions:
 
 env:
   # mod のテストは Claude Code のエンジン上で動き、API はリリースごとに変わりうるのでバージョンを固定する
-  CLAUDE_CODE_VERSION: 2.1.333
+  CLAUDE_CODE_VERSION: 2.1.337
   DISABLE_AUTOUPDATER: '1'
   CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
 

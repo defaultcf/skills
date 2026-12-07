@@ -9,10 +9,13 @@ const PANE = 'prompt-toc'
 const TITLE = '目次'
 const COMMAND = 'toc'
 const MAX_ENTRIES = 1000
-// キーバインドの受け口。mod は独自のアクション名を作れないため、既定キーが無く
-// 普段はエンジン側のハンドラが居ないアクションを借りる。~/.claude/keybindings.json で
-// このアクションにキーを割り当てると、プロンプトからそのキーで目次を開閉できる。
-const TOGGLE_ACTION = 'app:toggleDiffNoiseFilter'
+/**
+ * 目次を開閉するキーの選択肢（plugin.json の userConfig.toggleKey の options と揃える）。
+ * どれも ctrl+x で始まり文字で終わる、エンジンが何も割り当てていないコード。
+ * こうしたコードは ui.key に 1 つのキー（'ctrl+x t'）として届き、普通の入力では押されない。
+ */
+const TOGGLE_KEYS = ['ctrl+x t', 'ctrl+x o', 'ctrl+x j', 'ctrl+x i'] as const
+const DEFAULT_TOGGLE_KEY = 'ctrl+x t'
 
 // AI 要約の設定
 const SUMMARY_MODEL = 'sonnet'
@@ -196,21 +199,35 @@ function summarizeInBackground($: Api): void {
   )
 }
 
-/** 目次ペインが開いていれば閉じ、閉じていれば開いて最新の入力までスクロールする */
+/**
+ * 目次ペインを開き、最新の入力までスクロールする。
+ * $.ui.open は関数の同期部分で呼ぶので、ui.key フック内で呼べば本人の操作として扱われる。
+ */
+async function openPane($: Api): Promise<void> {
+  await $.ui.open({ id: PANE, title: TITLE, columns: 36 })
+  await $.ui.scroll({ in: PANE, to: 'end' }).catch(() => undefined)
+  summarizeInBackground($)
+}
+
+/** 目次ペインが開いていれば閉じ、閉じていれば開く */
 async function toggle($: Api): Promise<'opened' | 'closed'> {
   if (await isPaneOpen($)) {
     await $.ui.close({ id: PANE })
 
     return 'closed'
   }
-  await $.ui.open({ id: PANE, title: TITLE, columns: 36 })
-  await $.ui.scroll({ in: PANE, to: 'end' }).catch(() => undefined)
-  summarizeInBackground($)
+  await openPane($)
 
   return 'opened'
 }
 
-export const register: Register = on => {
+export const register: Register = (on, options) => {
+  const toggleKey = (TOGGLE_KEYS as readonly unknown[]).includes(options.toggleKey)
+    ? options.toggleKey
+    : options.toggleKey === 'none'
+      ? undefined
+      : DEFAULT_TOGGLE_KEY
+
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: COMMAND,
@@ -264,23 +281,21 @@ export const register: Register = on => {
     return { text: state === 'opened' ? '目次を開きました' : '目次を閉じました' }
   })
 
-  // プロンプト上の帯に見えないトグルボタンを置き、TOGGLE_ACTION のキーで押せるようにする
-  on('ui.render', { component: 'AbovePrompt' }, async ($, e) => {
-    const { Box, Button } = $.ui.resolve(e)
+  // プロンプトか目次ペインにフォーカスがある間、toggleKey で目次を開閉する。
+  // ui.key は 50 ms 以内に答えないとキーが素通りするので、待つのは開閉の判定だけにし、
+  // スクロールや要約は裏で続ける。matcher のキーは TOGGLE_KEYS と同じものをリテラルで書く
+  // （validate が静的に読み、Enter を奪わないと判定できるように）。選ばれていない候補は
+  // next(e) でそのまま流す。
+  if (toggleKey !== undefined) {
+    on('ui.key', { component: ['Prompt', 'Pane'], key: ['ctrl+x t', 'ctrl+x o', 'ctrl+x j', 'ctrl+x i'] }, async ($, e, next) => {
+      if (e.key !== toggleKey) return next(e)
+      if (e.component === 'Pane' && e.requestId !== PANE) return next(e)
+      const work = (await isPaneOpen($)) ? $.ui.close({ id: PANE }) : openPane($)
+      void work.catch(err => $.ui.log(`prompt-toc: 目次の開閉に失敗: ${String(err)}`, { to: 'debug' }))
 
-    return (
-      <Box display="none">
-        <Button
-          key="toggle"
-          label={TITLE}
-          action={TOGGLE_ACTION}
-          onPress={async () => {
-            await toggle($)
-          }}
-        />
-      </Box>
-    )
-  })
+      return {}
+    })
+  }
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const { Box, Button, Text } = $.ui.resolve(e)

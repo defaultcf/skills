@@ -7,5 +7,23 @@
   "homepage": "https://github.com/defaultcf/skills",
   "types": "./types/index.d.ts",
   "repository": "https://github.com/defaultcf/skills",
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "claude-code": ">=2.1.337"
+  },
+  "userConfig": {
+    "toggleKey": {
+      "type": "string",
+      "title": "目次を開閉するキー",
+      "description": "プロンプトか目次ペインで押すと目次を開閉するコード（ctrl+x を押してから文字キー）。none でキー操作を無効にし、/toc だけで開閉する",
+      "default": "ctrl+x t",
+      "options": [
+        "ctrl+x t",
+        "ctrl+x o",
+        "ctrl+x j",
+        "ctrl+x i",
+        "none"
+      ]
+    }
+  }
 }

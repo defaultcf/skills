@@ -14,29 +14,37 @@ const PANE = {
   },
 } as const
 
-test('帯にキーバインドの受け口となるトグルボタンを置き、押すとペインを開く', async ($, on) => {
-  const opened: unknown[] = []
-  on('ui.panes', () => ({ value: [] }))
-  on('ui.open', (_, e) => {
-    opened.push(e)
+// キー操作（ui.key）はテストキットから発火できないため、実機で確認する。
+// ここでは開閉の本体を /toc 経由で確かめる。
+for (const toggleKey of ['ctrl+x t', 'none']) {
+  test(`/toc で目次ペインを開閉できる（toggleKey: ${toggleKey}）`, { options: { toggleKey } }, async ($, on) => {
+    let open = false
+    const calls: string[] = []
+    on('command.register', () => ({ value: { command: 'toc' } }))
+    on('session.messages', () => ({ value: [] }))
+    on('session.start', (_, e) => ({ cwd: e.cwd }))
+    on('ui.panes', () => ({
+      value: open ? [{ id: 'prompt-toc', title: '目次', isShown: true, isFocused: false, isPlaced: true }] : [],
+    }))
+    on('ui.open', (_, e) => {
+      calls.push(`open:${e.id}`)
+      open = true
 
-    return { value: { isPlaced: true } }
+      return { value: { isPlaced: true } }
+    })
+    on('ui.close', (_, e) => {
+      calls.push(`close:${e.id}`)
+      open = false
+
+      return { value: undefined }
+    })
+
+    await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+    expect((await $.command.run({ command: 'toc' } as never)).text).toBe('目次を開きました')
+    expect((await $.command.run({ command: 'toc' } as never)).text).toBe('目次を閉じました')
+    expect(calls).toEqual(['open:prompt-toc', 'close:prompt-toc'])
   })
-
-  const ui = await $.ui.mount({
-    plugin: 'prompt-toc',
-    component: 'AbovePrompt',
-    requestId: 'band',
-    surface: 'terminal',
-    props: { hasSurvey: false, bodyColumns: 80 },
-  } as never)
-  const button = await ui.find({ type: 'Button', key: 'toggle' })
-  expect(button?.props.action).toBe('app:toggleDiffNoiseFilter')
-
-  await ui.press({ key: 'toggle' })
-  expect(JSON.stringify(opened)).toContain('prompt-toc')
-  await ui.unmount()
-})
+}
 
 test('再開した会話の自分の入力だけが、切り詰めた見出しとして目次に並ぶ', async ($, on) => {
   on('command.register', () => ({ value: { command: 'toc' } }))
