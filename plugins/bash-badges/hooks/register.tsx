@@ -55,28 +55,28 @@ export const register: Register = on => {
     const { Box, Text } = $.ui.resolve(e)
     const { isRunning, isErrored, isInterrupted } = e.props
     const state = isRunning
-      ? '実行中'
+      ? 'running'
       : isInterrupted
-        ? '中断'
+        ? 'interrupted'
         : feedback !== undefined
-          ? '拒否'
+          ? 'rejected'
           : isErrored
-            ? 'エラー/拒否'
-            : '実行済み'
+            ? 'error/rejected'
+            : 'done'
 
     return (
       <Box flexDirection="column">
         {row}
         {unsandboxed && (
           <Text color="warning" bold>
-            {'  ⚠ sandbox 外 '}
+            {'  ⚠ outside sandbox '}
             <Text dimColor>({state})</Text>
           </Text>
         )}
         {feedback !== undefined && (
           <Box flexDirection="row">
             <Text color="suggestion" bold>
-              {'  ✎ 拒否時のコメント: '}
+              {'  ✎ rejection feedback: '}
             </Text>
             <Box flexDirection="column" flexShrink={1}>
               {feedback.split('\n').map(line => (

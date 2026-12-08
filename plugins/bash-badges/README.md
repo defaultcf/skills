@@ -20,24 +20,24 @@ sandbox 外で実行したとき：
 
 ```
 ● Bash(git push origin main)
-  ⚠ sandbox 外 (実行済み)
+  ⚠ outside sandbox (done)
 ```
 
 括弧内には実行状態を表示します。
 
 | 表示 | 状態 |
 |---|---|
-| 実行中 | コマンドを実行している |
-| 実行済み | 正常に終了した |
-| 拒否 | 許可確認で No を選び、コメントを書いた |
-| エラー/拒否 | エラーで終わった、またはコメントなしで許可を拒否した |
-| 中断 | 途中で中断した |
+| running | コマンドを実行している |
+| done | 正常に終了した |
+| rejected | 許可確認で No を選び、コメントを書いた |
+| error/rejected | エラーで終わった、またはコメントなしで許可を拒否した |
+| interrupted | 途中で中断した |
 
 許可確認で No を選び、コメントを書いたとき（sandbox の内外を問いません）：
 
 ```
 ● Bash(git push origin main)
-  ✎ 拒否時のコメント: main ではなく作業ブランチに push して
+  ✎ rejection feedback: main ではなく作業ブランチに push して
 ```
 
 コメントが複数行なら、すべての行を表示します。

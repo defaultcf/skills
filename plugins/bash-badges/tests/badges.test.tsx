@@ -42,12 +42,12 @@ test('sandbox 内で拒否されコメントがあれば、コメントを表示
   )
 
   expect(await ui.find({ type: 'Text', text: /engine row/ })).toBeDefined()
-  expect(await ui.find({ type: 'Text', text: /拒否時のコメント/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /rejection feedback/ })).toBeDefined()
   expect(
     (await ui.find({ type: 'Text', text: /upstream/ }))?.text,
   ).toBe('origin ではなく upstream に push して')
   expect((await ui.find({ type: 'Text', text: /2 行目/ }))?.text).toBe('2 行目')
-  expect(await ui.find({ type: 'Text', text: /sandbox 外/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /outside sandbox/ })).toBeUndefined()
   await ui.unmount()
 })
 
@@ -65,7 +65,7 @@ test('sandbox 外で拒否されコメントがあれば、両方を表示する
     }),
   )
 
-  expect((await ui.find({ type: 'Text', text: /sandbox 外/ }))?.text).toContain('(拒否)')
+  expect((await ui.find({ type: 'Text', text: /outside sandbox/ }))?.text).toContain('(rejected)')
   expect((await ui.find({ type: 'Text', text: /^やめて$/ }))?.text).toBe('やめて')
   await ui.unmount()
 })
@@ -80,7 +80,7 @@ test('コメントなしの拒否や通常のエラーでは、コメント行�
     const ui = await $.ui.mount(
       row({ input: { command: 'ls' }, isErrored: true, output }),
     )
-    expect(await ui.find({ type: 'Text', text: /拒否時のコメント/ })).toBeUndefined()
+    expect(await ui.find({ type: 'Text', text: /rejection feedback/ })).toBeUndefined()
     expect(await ui.find({ type: 'Text', text: /engine row/ })).toBeDefined()
     await ui.unmount()
   }
@@ -92,8 +92,8 @@ test('コメントなしの拒否や通常のエラーでは、コメント行�
       output: REJECTED,
     }),
   )
-  expect((await ui.find({ type: 'Text', text: /sandbox 外/ }))?.text).toContain('(エラー/拒否)')
-  expect(await ui.find({ type: 'Text', text: /拒否時のコメント/ })).toBeUndefined()
+  expect((await ui.find({ type: 'Text', text: /outside sandbox/ }))?.text).toContain('(error/rejected)')
+  expect(await ui.find({ type: 'Text', text: /rejection feedback/ })).toBeUndefined()
   await ui.unmount()
 })
 
@@ -111,6 +111,6 @@ test('Bash 以外のツールには何も足さない', async ($, on) => {
       output: withFeedback('やめて'),
     }),
   )
-  expect(await ui.find({ type: 'Text', text: /拒否時のコメント/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /rejection feedback/ })).toBeUndefined()
   await ui.unmount()
 })

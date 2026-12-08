@@ -1,3 +1,4 @@
 # エンジンが生成する型定義
 .claude-plugin/types/
 .claude-plugin/tsconfig.json
+tsconfig.json
