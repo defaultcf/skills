@@ -11,7 +11,7 @@ defaultcf のコーディングエージェント向けプラグイン集です�
 |---|---|:---:|:---:|---|
 | [format-as-newspaper](plugins/format-as-newspaper) | skill | ✓ | ✓ | 記事リスト・要約・調査結果など任意の素材を新聞の紙面風に整形する |
 | [md-image](plugins/md-image) | mod | ✓ | | AI の返答に含まれる Markdown の画像記法を、kitty graphics protocol 対応端末で画像として表示する |
-| [unsandboxed-badge](plugins/unsandboxed-badge) | mod | ✓ | | sandbox 外（`dangerouslyDisableSandbox: true`）で実行した Bash ツールの行に警告ラベルを表示する |
+| [bash-badges](plugins/bash-badges) | mod | ✓ | | Bash ツールの行に、sandbox 外（`dangerouslyDisableSandbox: true`）での実行と、許可確認で拒否したときに書いたコメントを表示する |
 | [ask-all-options](plugins/ask-all-options) | mod | ✓ | | AskUserQuestion の回答表示に、選ばれなかった選択肢も含めて全選択肢を表示する |
 | [prompt-toc](plugins/prompt-toc) | mod | ✓ | | 自分の入力を目次としてペインに並べ、クリックでトランスクリプトのその位置へジャンプする |
 | [enter-newline](plugins/enter-newline) | mod | ✓ | | 入力欄で Enter を押すと送信ではなく改行する。末尾の空行で Enter（Enter 2 回）を押すと送信する。末尾に空行を入れたいときは ctrl+j |

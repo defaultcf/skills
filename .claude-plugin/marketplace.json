@@ -19,9 +19,9 @@
       "category": "productivity"
     },
     {
-      "name": "unsandboxed-badge",
-      "source": "./plugins/unsandboxed-badge",
-      "description": "sandbox 外（dangerouslyDisableSandbox: true）で実行した Bash ツールの行に警告ラベルを表示する mod",
+      "name": "bash-badges",
+      "source": "./plugins/bash-badges",
+      "description": "Bash ツールの行に、sandbox 外での実行と、許可確認で拒否したときに書いたコメントを表示する mod",
       "category": "productivity"
     },
     {
